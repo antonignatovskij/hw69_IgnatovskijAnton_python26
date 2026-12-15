@@ -1,10 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
+{% load static %}
+{% load django_bootstrap5 %}
+
+<!doctype html>
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>hw69</title>
+    {% bootstrap_css %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 </head>
-<body>
-    <b>asdsadsadsadsadsaadsdasdsadsadas</b>
+<body class="bg-primary-subtle">
+    <section class="container">
+        <div class="card mt-5">
+            <div class="card-header">
+                <h2>Калькулятор</h2>
+            </div>
+            <div class="card-body">
+                <div>
+                    <label for="first">Первое число</label>
+                    <input id="first" class="form-control bg-body-tertiary" type="text" placeholder="Введите первое числовое значение">
+                </div>
+                <div class="my-3">
+                    <label for="second">Второе число</label>
+                    <input id="second" class="form-control bg-body-tertiary" type="text" placeholder="Введите второе числовое значение">
+                </div>
+            </div>
+            <div class="card-footer py-3 d-flex  gap-3">
+                <input class="btn px-5 btn-primary" type="button" value="+">
+                <input class="btn px-5 btn-success" type="button" value="-">
+                <input class="btn px-5 btn-danger" type="button" value="*">
+                <input class="btn px-5 btn-info" type="button" value="/">
+            </div>
+        </div>
+    </section>
+    <script src="{% static 'scripts/task2.js' %}" type="application/javascript"></script>
 </body>
 </html>
