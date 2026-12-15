@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django_bootstrap5',
 
     'calculator_app',
+    'webapp',
 ]
 
 MIDDLEWARE = [
