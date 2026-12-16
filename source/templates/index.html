@@ -12,25 +12,37 @@
 </head>
 <body class="bg-primary-subtle">
     <section class="container">
-        <div class="card mt-5">
-            <div class="card-header">
-                <h2>Калькулятор</h2>
+        <div class="card col-12 col-sm-10 col-md-7 col-lg-4 mx-auto mt-4 mt-md-5 rounded-4 shadow-sm">
+            <div class="card-header text-center py-3">
+                <h2 class="h4 fw-semibold mb-0">Калькулятор</h2>
             </div>
             <div class="card-body">
+                {% csrf_token %}
                 <div>
-                    <label for="first">Первое число</label>
-                    <input id="first" class="form-control bg-body-tertiary" type="text" placeholder="Введите первое числовое значение">
+                    <label for="first" class="form-label fw-medium">Первое число</label>
+                    <input id="first" class="form-control bg-body-tertiary" type="text" placeholder="Введите первое число">
                 </div>
                 <div class="my-3">
-                    <label for="second">Второе число</label>
-                    <input id="second" class="form-control bg-body-tertiary" type="text" placeholder="Введите второе числовое значение">
+                    <label for="second" class="form-label fw-medium">Второе число</label>
+                    <input id="second" class="form-control bg-body-tertiary" type="text" placeholder="Введите второе число">
                 </div>
+                <p id="answer-p" role="status" class="text-center fw-medium rounded px-3 lh-lg mb-0"></p>
             </div>
-            <div class="card-footer py-3 d-flex  gap-3">
-                <input class="btn px-5 btn-primary" type="button" value="+">
-                <input class="btn px-5 btn-success" type="button" value="-">
-                <input class="btn px-5 btn-danger" type="button" value="*">
-                <input class="btn px-5 btn-info" type="button" value="/">
+            <div class="card-footer p-3">
+                <div class="row row-cols-2 g-2">
+                    <div class="col d-grid">
+                        <button data-operation="/add/" class="btn btn-primary fs-1 fw-semibold lh-1 py-2" type="button" aria-label="Сложить">+</button>
+                    </div>
+                    <div class="col d-grid">
+                        <button data-operation="/subtract/" class="btn btn-success fs-1 fw-semibold lh-1 py-2" type="button" aria-label="Вычесть">-</button>
+                    </div>
+                    <div class="col d-grid">
+                        <button data-operation="/multiply/" class="btn btn-danger fs-1 fw-semibold lh-1 py-2" type="button" aria-label="Умножить">*</button>
+                    </div>
+                    <div class="col d-grid">
+                        <button data-operation="/divide/" class="btn btn-info fs-3 fw-semibold lh-1 py-2" type="button" aria-label="Разделить">/</button>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
